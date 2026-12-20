@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Estoque DS</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ============ PORTA DE ENTRADA ============
+     Primeira coisa que aparece. Duas escolhas, nada mais. -->
+<div id="porta" class="porta">
+  <div class="porta-caixa">
+    <div class="porta-logo"><svg viewBox="0 0 2048 2048" fill="#0A0A0B" aria-hidden="true">
+        <path d="M435 641c73-1 145 1 218 0 49 0 101-1 149 9l11 2c81 18 153 52 213 111 76 77 118 181 117 289-1 231-174 403-402 408-36 1-72 1-108 1H435V641zm154 673h105c16 0 34-1 50 0 47-3 91-11 138-25 53-14 100-45 133-90 80-110 66-286-49-368-67-47-135-51-213-51h-84v534z"/>
+        <path d="M788 1541c55-51 121-100 182-143 39-27 79-54 119-80 67-44 192-119 224-193 11-27 12-57-3-83-11-20-30-36-47-50-47-39-108-76-131-135-14-35-11-71 4-105 52-120 221-199 335-244 4 3 5 7 6 11 65 44-183 167-96 259 17 18 60 43 82 56 111 64 218 136 219 280 2 165-106 307-215 422h-188c-28 0-58 1-86 0 121-104 299-238 338-402 9-42 4-77-12-115-39-98-173-126-227-202-65-106 82-213 160-261 23-15 48-26 68-39-9 3-22 10-31 15-86 44-214 123-230 227-10 86 93 131 152 171 65 44 112 99 100 182-9 68-52 131-96 182-81 92-180 168-278 243-100 0-200 0-301-1z"/>
+      </svg></div>
+    <div class="porta-marca">ESTOQUE DS</div>
+    <p class="porta-sub">Quem está usando agora?</p>
+    <p class="porta-sub-2">Escolha como você vai trabalhar hoje.</p>
+    <div class="porta-opcoes">
+      <button class="porta-btn porta-vendedor" id="portaVendedor">
+        <span class="porta-icone"><svg class="porta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></span>
+        <span class="porta-titulo">VENDEDOR</span>
+        <span class="porta-desc">Bipar peça e fechar venda</span>
+        <span class="porta-seta" aria-hidden="true">Entrar →</span>
+      </button>
+      <button class="porta-btn porta-admin" id="portaAdmin">
+        <span class="porta-icone"><svg class="porta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.2 8 8 9 4.8-1 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="porta-titulo">ADMINISTRADOR</span>
+        <span class="porta-desc">Estoque, cadastro e ajustes</span>
+        <span class="porta-seta" aria-hidden="true">Entrar →</span>
+      </button>
+    </div>
+    <div class="porta-senha" id="portaSenha" hidden>
+      <label>Senha do administrador</label>
+      <input type="password" id="portaSenhaCampo" placeholder="digite a senha">
+      <div class="porta-senha-acoes">
+        <button class="btn btn-laranja" id="portaEntrar">Entrar</button>
+        <button class="btn btn-borda" id="portaVoltar">Voltar</button>
+      </div>
+      <p class="porta-erro" id="portaErro" hidden></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TELA DO VENDEDOR ============
+     Sem barra lateral, sem abas, letras grandes. Uma tarefa só. -->
+<div id="venda" class="venda" hidden>
+  <header class="venda-topo">
+    <span class="venda-marca">VENDA</span>
+    <span class="venda-dica" id="vendaDica">Bipe a peça que o cliente vai levar</span>
+    <button class="venda-buscar" id="vendaBuscar" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+      <span>Buscar por carro</span>
+    </button>
+    <button class="venda-sair" id="vendaSair">Sair</button>
+  </header>
+
+  <div class="venda-corpo">
+    <div class="venda-cab" id="vendaCab" hidden>
+      <span>Peça</span><span>Quantidade</span><span>Desconto</span><span>Total</span><span></span>
+    </div>
+    <div class="venda-lista" id="vendaLista"></div>
+
+    <div class="venda-vazio" id="vendaVazio">
+      <div class="venda-vazio-icone"><svg class="venda-vazio-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></div>
+      <div class="venda-vazio-txt">Bipe a primeira peça</div>
+      <div class="venda-vazio-sub">Ela aparece aqui com quantidade 1</div>
+    </div>
+  </div>
+
+  <footer class="venda-rodape">
+    <div class="venda-desconto">
+      <span class="venda-rotulo" id="vendaDescRot">Desconto geral</span>
+      <div class="venda-desconto-campos" role="group" aria-labelledby="vendaDescRot">
+        <button class="venda-moeda" id="vendaTipoDesc" data-tipo="porcento" type="button"
+                title="Trocar entre % e R$" aria-label="Tipo do desconto: porcentagem">%</button>
+        <input type="number" id="vendaDesconto" min="0" step="0.01" placeholder="0"
+               inputmode="decimal" aria-label="Valor do desconto">
+        <button class="venda-desconto-zerar" id="vendaDescZerar" type="button"
+                title="Tirar o desconto" aria-label="Tirar o desconto">✕</button>
+      </div>
+      <div class="venda-chips" aria-label="Descontos rápidos">
+        <button type="button" data-pct="5">5%</button>
+        <button type="button" data-pct="10">10%</button>
+        <button type="button" data-pct="15">15%</button>
+      </div>
+    </div>
+
+    <div class="venda-contas">
+      <!-- subtotal e desconto só aparecem quando há desconto: sem ele,
+           três números empilhados só atrapalhariam a leitura -->
+      <div class="venda-subtotal" id="vendaSubtotalLinha" hidden>
+        <span>Subtotal</span><span id="vendaSubtotal">R$ 0,00</span>
+      </div>
+      <div class="venda-descontado" id="vendaDescontoLinha" hidden>
+        <span>Desconto</span><span id="vendaDescontoVal">− R$ 0,00</span>
+      </div>
+      <div class="venda-total">
+        <span class="venda-total-rot">Total</span>
+        <span class="venda-total-val" id="vendaTotal">R$ 0,00</span>
+      </div>
+    </div>
+
+    <div class="venda-acoes">
+      <button class="venda-btn venda-limpar" id="vendaLimpar" type="button">Limpar</button>
+      <button class="venda-btn venda-fechar" id="vendaFechar" type="button" disabled>Fechar venda</button>
+    </div>
+  </footer>
+
+  <!-- Busca por carro: cobre a venda inteira, e voltar devolve a lista como estava -->
+  <div class="vb-painel" id="vendaBuscaPainel" hidden>
+    <header class="vb-painel-topo">
+      <span class="venda-marca">BUSCAR POR CARRO</span>
+      <span class="venda-dica">Marca, modelo e ano. O motor é opcional.</span>
+      <button class="vb-voltar" id="vendaBuscaVoltar" type="button">
+        <span>Voltar à venda</span>
+        <span class="vb-voltar-resumo" id="vendaBuscaResumo">vazia</span>
+      </button>
+    </header>
+    <div class="vb-painel-corpo" id="vendaBuscaRaiz"></div>
+  </div>
+</div>
+
+<!-- comprovante depois de fechar a venda -->
+<div class="overlay" id="overlayRecibo">
+  <div class="modal recibo" style="width:min(560px,94vw)">
+    <h3 id="reciboTitulo">Venda registrada</h3>
+    <div id="reciboCorpo"></div>
+    <div class="linha-acoes">
+      <button class="venda-btn venda-fechar" id="reciboOk">NOVA VENDA</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup quadrado da peça: foto, descrição, ficha técnica, valor e quantidade.
+     O mesmo para o balcão e para o administrador; o que muda é o que entra. -->
+<div class="overlay" id="overlayPeca">
+  <div class="peca-pop" id="pecaCaixa" role="dialog" aria-modal="true" aria-labelledby="pecaTitulo"></div>
+</div>
+
+<!-- ============ ÁREA PRINCIPAL ============
+     Três áreas, e só: peça, dinheiro que entra, dinheiro que sai. Tudo que o
+     app faz cabe em uma delas, e o que não é nenhuma das três (ajustes,
+     senhas, sincronização) não é área de trabalho -- é a engrenagem no canto. -->
+<main>
+  <header class="topo">
+    <div class="logo">
+      <div class="logo-bloco">
+      <svg viewBox="0 0 2048 2048" fill="#0A0A0B" aria-hidden="true">
+        <path d="M435 641c73-1 145 1 218 0 49 0 101-1 149 9l11 2c81 18 153 52 213 111 76 77 118 181 117 289-1 231-174 403-402 408-36 1-72 1-108 1H435V641zm154 673h105c16 0 34-1 50 0 47-3 91-11 138-25 53-14 100-45 133-90 80-110 66-286-49-368-67-47-135-51-213-51h-84v534z"/>
+        <path d="M788 1541c55-51 121-100 182-143 39-27 79-54 119-80 67-44 192-119 224-193 11-27 12-57-3-83-11-20-30-36-47-50-47-39-108-76-131-135-14-35-11-71 4-105 52-120 221-199 335-244 4 3 5 7 6 11 65 44-183 167-96 259 17 18 60 43 82 56 111 64 218 136 219 280 2 165-106 307-215 422h-188c-28 0-58 1-86 0 121-104 299-238 338-402 9-42 4-77-12-115-39-98-173-126-227-202-65-106 82-213 160-261 23-15 48-26 68-39-9 3-22 10-31 15-86 44-214 123-230 227-10 86 93 131 152 171 65 44 112 99 100 182-9 68-52 131-96 182-81 92-180 168-278 243-100 0-200 0-301-1z"/>
+      </svg>
+      </div>
+      <div class="logo-nome">ESTOQUE<small>Desafio Sound</small></div>
+    </div>
+
+    <nav class="areas" id="areas">
+      <button class="area" data-area="estoque">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+        <span>Estoque</span>
+      </button>
+      <button class="area" data-area="entradas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        <span>Entradas</span>
+      </button>
+      <button class="area" data-area="saidas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        <span>Saídas</span>
+      </button>
+      <button class="area" data-area="doc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>
+        <span>Doc</span>
+      </button>
+    </nav>
+
+    <div class="topo-dir">
+      <div class="pill-scanner" id="pillScanner" title="O bipador funciona em qualquer tela do app">
+        <span class="ponto"></span><span class="txt">Bipador</span>
+      </div>
+      <div class="pill-scanner pill-sync" id="pillSync" title="Sincronização com o site" hidden>
+        <span class="ponto"></span><span class="txt">—</span>
+      </div>
+      <div class="pill-scanner pill-versao" id="pillVersao" hidden>
+        <span class="ponto"></span><span class="txt">Versão nova</span>
+      </div>
+      <button class="topo-icone" id="btnEngrenagem" title="Ajustes, senhas e sincronização">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+      </button>
+      <button class="topo-sair" id="btnAdmSair" title="Sair do administrador e voltar à tela inicial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span>Sair</span>
+      </button>
+      <span class="topo-versao" id="rodapeVersao">Estoque DS</span>
+    </div>
+  </header>
+
+  <div class="subtopo">
+    <div class="abas" id="abas"></div>
+    <div class="header-info" id="headerInfo"></div>
+  </div>
+
+  <div class="conteudo">
+
+    <!-- ===== INÍCIO ===== -->
+    <section class="tela" id="tela-inicio">
+      <h2 class="titulo">Visão geral</h2>
+      <p class="sub">Resumo do que já está cadastrado. Bipe qualquer peça — de qualquer tela — para consultar na hora.</p>
+
+      <div id="avisoDuplicados"></div>
+
+      <!-- O que está esperando você. Só aparece quando há algo a fazer:
+           painel que vive vazio vira paisagem e some da vista. -->
+      <div class="painel" id="painelAtencao" style="display:none">
+        <div class="painel-cab">Esperando você</div>
+        <div class="atencao-grade" id="atencaoGrade"></div>
+      </div>
+
+      <div class="cards">
+        <div class="card"><div class="rotulo">Peças cadastradas</div><div class="valor" id="dTotal">–</div></div>
+        <div class="card"><div class="rotulo">Unidades</div><div class="valor" id="dUnidades">–</div></div>
+        <div class="card"><div class="rotulo">Categorias</div><div class="valor" id="dCategorias">–</div></div>
+        <div class="card"><div class="rotulo">Valor em estoque</div><div class="valor laranja" id="dValor">–</div></div>
+      </div>
+
+      <div class="painel" id="painelBaixos" style="display:none">
+        <div class="painel-cab"><span>Acabando no estoque</span><span id="dBaixosQtd"></span></div>
+        <div class="rolagem-x"><table>
+          <thead><tr><th>Peça</th><th>Código</th><th>Categoria</th><th>Restam</th><th></th></tr></thead>
+          <tbody id="tbodyBaixos"></tbody>
+        </table></div>
+      </div>
+
+      <div class="duas-colunas" style="margin-top:13px">
+        <div class="painel">
+          <div class="painel-cab">Últimos cadastrados</div>
+          <ul class="lista-simples" id="dRecentes"></ul>
+        </div>
+        <div class="painel">
+          <div class="painel-cab">Categorias</div>
+          <ul class="lista-simples" id="dCatsLista"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ESTOQUE / BIPAGEM ===== -->
+    <section class="tela" id="tela-bipagem">
+      <div class="bip-caixa">
+        <h2 class="titulo">Cadastrar peças</h2>
+        <p class="sub">Bipe os códigos em sequência. Repetiu o mesmo código? Ele soma na quantidade em vez de duplicar. Ao terminar, clique em DEPLOY para salvar numa categoria.</p>
+        <div class="painel">
+          <div class="painel-cab"><span>Leitor de códigos</span><span id="bipContador">0 códigos</span></div>
+          <div class="bip-scan">
+            <input id="bipInput" class="mono" placeholder="Bipe o código aqui (ou digite e aperte Enter)" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="rolagem-x"><table class="bip-tabela">
+            <thead><tr><th>#</th><th>Código</th><th>Nome</th><th>Compra (R$)</th><th>Venda</th><th>Qtd.</th><th></th></tr></thead>
+            <tbody id="tbodyBip"></tbody>
+          </table></div>
+          <div class="vazio" id="vazioBip">Nenhum código bipado ainda.</div>
+          <div class="bip-rodape">
+            <span class="resumo" id="bipResumo"></span>
+            <span style="display:flex;gap:10px">
+              <button class="btn btn-borda" id="btnBipLimpar">Limpar</button>
+              <button class="btn btn-laranja" id="btnDeploy">Deploy</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ESTOQUE / CATEGORIAS ===== -->
+    <!-- Dois níveis: as mães primeiro, as filhas depois de escolher uma.
+         Trinta e quatro categorias numa lista só é uma lista para rolar; nove
+         blocos é uma decisão para tomar. A lupa existe nos dois níveis porque
+         quem sabe o nome não quer procurar com o olho. -->
+    <section class="tela" id="tela-categorias">
+      <div class="bip-caixa">
+        <h2 class="titulo">Categorias</h2>
+        <p class="sub" id="catSub">Clique numa categoria para abrir o que tem dentro.</p>
+
+        <div class="cat-barra">
+          <button class="btn btn-borda btn-p" id="btnCatVoltar" hidden>← Todas as categorias</button>
+          <div class="busca-wrap cat-busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="buscaCategoria" placeholder="Procurar categoria…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="cat-caminho" id="catCaminho" hidden></div>
+        <div class="cat-blocos" id="listaCategorias"></div>
+        <div class="vazio" id="vazioCategorias">Nenhuma categoria ainda. Faça seu primeiro deploy na aba Cadastrar.</div>
+      </div>
+    </section>
+
+    <!-- ===== CONSULTA ===== -->
+    <section class="tela" id="tela-consulta">
+      <h2 class="titulo">Consulta rápida</h2>
+      <p class="sub">Digite qualquer coisa — código, nome da peça ou categoria. Ou simplesmente bipe a peça.</p>
+      <div class="busca-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="buscaConsulta" placeholder="Buscar peça cadastrada…" autocomplete="off">
+      </div>
+      <div class="consulta-grid">
+        <div class="painel">
+          <div class="rolagem-x"><table>
+            <thead><tr><th>Código</th><th>Nome</th><th>Categoria</th><th>Qtd.</th></tr></thead>
+            <tbody id="tbodyConsulta"></tbody>
+          </table></div>
+          <div class="vazio" id="vazioConsulta">Digite acima para buscar.</div>
+        </div>
+        <div class="painel" id="painelDetalhe" style="display:none">
+          <div class="painel-cab">Detalhes</div>
+          <dl class="detalhe" id="detalheConteudo"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BUSCAR PEÇA POR CARRO ===== -->
+    <section class="tela" id="tela-carro">
+      <h2 class="titulo">Peças por carro</h2>
+      <p class="sub">Marca, modelo e ano do carro do cliente. O motor é opcional: sem ele, aparecem todas as peças que servem naquele ano.</p>
+      <div id="adminBuscaRaiz"></div>
+    </section>
+
+    <!-- ===== BAIXAS: dar baixa ===== -->
+    <section class="tela" id="tela-baixa-nova">
+      <h2 class="titulo">Dar baixa</h2>
+      <p class="sub">
+        Tire peças do estoque dizendo o porquê. O app guarda as duas coisas separadas:
+        o que <b>saiu vendido</b> vira faturamento, o que foi só <b>conserto de contagem</b>
+        mexe no estoque e não encosta no dinheiro.
+      </p>
+
+      <!-- A escolha vem antes de tudo, e é grande de propósito: é ela que decide
+           se o que você vai fazer conta como venda ou não. -->
+      <div class="bx-tipos" id="bxTipos">
+        <button class="bx-tipo bx-venda sel" data-tipo="venda">
+          <span class="bx-tipo-topo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5s2.2 2.8 5 3.4 5 1.5 5 3.6-2.2 3-5 3-5-1.1-5-3"/></svg>
+            <b>Vendi</b>
+          </span>
+          <small>Saiu vendido. Entra no faturamento do dia com o valor cobrado.</small>
+        </button>
+        <button class="bx-tipo bx-ajuste" data-tipo="ajuste">
+          <span class="bx-tipo-topo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16"/><path d="M4 16h16"/><path d="M9 4v8"/><path d="M15 12v8"/></svg>
+            <b>Só acertando o estoque</b>
+          </span>
+          <small>Perda, quebra, garantia, uso interno ou contagem errada. Não é venda.</small>
+        </button>
+      </div>
+
+      <div class="painel bx-painel" id="bxPainel">
+        <div class="painel-cab">
+          <span id="bxCab">Venda</span>
+          <span class="selo-estado" id="bxSelo">entra no faturamento</span>
+        </div>
+
+        <div class="bx-scan">
+          <div class="campo" style="flex:1;min-width:240px">
+            <label for="bxInput">Bipe ou digite o código</label>
+            <input id="bxInput" class="mono" placeholder="código de barras, EAN ou código de peça" autocomplete="off">
+          </div>
+          <div class="campo" style="flex:1;min-width:230px">
+            <label for="bxMotivo">Motivo</label>
+            <select id="bxMotivo"></select>
+          </div>
+        </div>
+
+        <div class="bx-lista" id="bxLista"></div>
+        <div class="vazio" id="bxVazio">Nenhuma peça na baixa ainda. Bipe a primeira.</div>
+
+        <div class="bx-rodape">
+          <div class="bx-rodape-esq">
+            <div class="campo">
+              <label for="bxObs">Observação (opcional)</label>
+              <input id="bxObs" placeholder="ex.: cliente João, caiu da prateleira, nota 4471…" autocomplete="off">
+            </div>
+            <div class="campo bx-desc" id="bxDescontoBloco">
+              <label for="bxDesconto">Desconto</label>
+              <div class="bx-desc-linha">
+                <input id="bxDesconto" type="number" min="0" step="0.01" value="0">
+                <button class="bx-desc-tipo" id="bxDescTipo" data-tipo="reais">R$</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bx-rodape-dir">
+            <div class="bx-conta" id="bxSubtotalLinha" hidden>
+              <span>Subtotal</span><b id="bxSubtotal">R$ 0,00</b>
+            </div>
+            <div class="bx-conta bx-conta-desc" id="bxDescontoLinha" hidden>
+              <span>Desconto</span><b id="bxDescontoVal">− R$ 0,00</b>
+            </div>
+            <div class="bx-total">
+              <span id="bxTotalRot">Total da venda</span>
+              <b id="bxTotal">R$ 0,00</b>
+            </div>
+            <button class="btn btn-laranja bx-fechar" id="bxConfirmar" disabled>Registrar baixa</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bxComprovante"></div>
+    </section>
+
+    <!-- ===== BAIXAS: histórico e valores ===== -->
+    <section class="tela" id="tela-baixa-historico">
+      <h2 class="titulo">Vendas e ajustes</h2>
+      <p class="sub">Quanto saiu vendido, quanto foi só acerto de contagem, e cada baixa uma por uma.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="rotulo">Vendido hoje</div>
+          <div class="valor laranja" id="bxVHoje">–</div>
+          <div class="card-obs" id="bxOHoje">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Últimos 7 dias</div>
+          <div class="valor" id="bxVSemana">–</div>
+          <div class="card-obs" id="bxOSemana">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Últimos 30 dias</div>
+          <div class="valor" id="bxVMes">–</div>
+          <div class="card-obs" id="bxOMes">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Ticket médio (30 dias)</div>
+          <div class="valor" id="bxTicket">–</div>
+          <div class="card-obs" id="bxOTicket">—</div>
+        </div>
+      </div>
+
+      <div id="bxAvisoValor"></div>
+
+      <div class="painel">
+        <div class="painel-cab">
+          <span>Baixas registradas</span>
+          <span id="bxContador"></span>
+        </div>
+        <div class="bx-filtros">
+          <div class="bx-filtro">
+          <span class="bx-filtro-rot">Mostrar</span>
+          <div class="escolha" id="bxFiltroTipo">
+            <div class="opcao sel" data-f="">Tudo</div>
+            <div class="opcao" data-f="venda">Só vendas</div>
+            <div class="opcao" data-f="ajuste">Só ajustes</div>
+          </div></div>
+          <div class="bx-filtro">
+          <span class="bx-filtro-rot">Período</span>
+          <div class="escolha" id="bxFiltroDias">
+            <div class="opcao" data-d="1">Hoje</div>
+            <div class="opcao" data-d="7">7 dias</div>
+            <div class="opcao sel" data-d="30">30 dias</div>
+            <div class="opcao" data-d="0">Tudo</div>
+          </div></div>
+        </div>
+        <div class="rolagem-x"><table>
+          <thead><tr>
+            <th>Quando</th><th>Tipo</th><th>Motivo</th><th>Peças</th>
+            <th>Valor</th><th>Onde</th><th></th>
+          </tr></thead>
+          <tbody id="tbodyBaixas"></tbody>
+        </table></div>
+        <div class="vazio" id="bxVazioLista">Nenhuma baixa nesse período.</div>
+      </div>
+
+      <div class="painel" id="bxPainelTop" style="display:none">
+        <div class="painel-cab">Mais vendidas em valor · últimos 30 dias</div>
+        <div class="rolagem-x"><table>
+          <thead><tr><th>Peça</th><th>Código</th><th>Unidades</th><th>Valor</th></tr></thead>
+          <tbody id="tbodyTopVendas"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ===== ENTRADAS: o dinheiro que entra ===== -->
+    <section class="tela" id="tela-entradas">
+      <h2 class="titulo">Caixa</h2>
+      <p class="sub">
+        O que entrou de dinheiro, somando todos os computadores. Venda fechada no
+        balcão ou no notebook aparece aqui do mesmo jeito.
+      </p>
+
+      <!-- O caixa vem antes do estoque: faturamento e lucro sao o que se abre o
+           app para ver. Clicar em qualquer periodo leva para as vendas uma por uma. -->
+      <div class="painel" id="painelCaixa">
+        <div class="painel-cab">
+          <span>Faturamento e lucro bruto</span>
+          <span class="selo-estado" id="caixaSelo">todos os computadores</span>
+        </div>
+        <div class="caixa-grade" id="caixaGrade"></div>
+        <div id="caixaNota"></div>
+      </div>
+
+
+      <div class="duas-colunas" style="margin-top:13px">
+        <div class="painel">
+          <div class="painel-cab">Últimas vendas</div>
+          <ul class="lista-simples" id="enUltimas"></ul>
+        </div>
+        <div class="painel">
+          <div class="painel-cab">Mais vendidas · 30 dias</div>
+          <ul class="lista-simples" id="enTop"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SAÍDAS: o dinheiro que sai =====
+         Não é peça saindo da prateleira -- isso é estoque. Aqui é boleto,
+         compra no fornecedor, pró-labore, aluguel: o lado da conta que faltava
+         para "faturei 20 mil" querer dizer alguma coisa. -->
+    <section class="tela" id="tela-saidas">
+      <h2 class="titulo">Custos</h2>
+      <p class="sub">
+        Tudo que sai de dinheiro da empresa. Lance aqui o boleto do fornecedor, a
+        compra de peças, o pró-labore, o aluguel — e marque como pago quando pagar.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="rotulo">A pagar neste mês</div>
+          <div class="valor laranja" id="dsPagar">–</div>
+          <div class="card-obs" id="dsPagarObs">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Já pago neste mês</div>
+          <div class="valor" id="dsPago">–</div>
+          <div class="card-obs" id="dsPagoObs">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Vence em 7 dias</div>
+          <div class="valor" id="dsSemana">–</div>
+          <div class="card-obs" id="dsSemanaObs">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Atrasado</div>
+          <div class="valor" id="dsAtrasado">–</div>
+          <div class="card-obs" id="dsAtrasadoObs">—</div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">
+          <span>Lançamentos</span>
+          <span id="dsContador"></span>
+        </div>
+        <div class="bx-filtros">
+          <div class="bx-filtro">
+            <span class="bx-filtro-rot">Mostrar</span>
+            <div class="escolha" id="dsFiltro">
+              <div class="opcao sel" data-f="">Tudo</div>
+              <div class="opcao" data-f="pagar">A pagar</div>
+              <div class="opcao" data-f="atrasadas">Atrasados</div>
+              <div class="opcao" data-f="pagos">Pagos</div>
+            </div>
+          </div>
+          <button class="btn btn-laranja btn-p" id="btnNovaDespesa" style="margin-left:auto">+ Lançar custo</button>
+        </div>
+        <div class="rolagem-x"><table>
+          <thead><tr>
+            <th>Vencimento</th><th>O quê</th><th>Categoria</th>
+            <th>Valor</th><th>Situação</th><th></th>
+          </tr></thead>
+          <tbody id="tbodyDespesas"></tbody>
+        </table></div>
+        <div class="vazio" id="dsVazio">Nenhum custo lançado ainda.</div>
+      </div>
+
+      <div class="painel" id="dsPainelCategorias" style="display:none">
+        <div class="painel-cab">Para onde foi o dinheiro neste mês</div>
+        <ul class="lista-simples" id="dsCategorias"></ul>
+      </div>
+    </section>
+
+    <!-- ===== DOC: o estoque inteiro num arquivo ===== -->
+    <section class="tela" id="tela-doc">
+      <h2 class="titulo">Documento do estoque</h2>
+      <p class="sub">
+        A lista inteira num arquivo para levar embora: conferir o inventário, mandar
+        para o contador, levar ao fornecedor o que precisa repor.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="rotulo">Peças no documento</div>
+          <div class="valor" id="docPecas">–</div>
+          <div class="card-obs" id="docUnidades">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Valor em custo</div>
+          <div class="valor laranja" id="docTotal">–</div>
+          <div class="card-obs" id="docTotalObs">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Com aplicação</div>
+          <div class="valor" id="docAplicacoes">–</div>
+          <div class="card-obs" id="docAplicacoesObs">—</div>
+        </div>
+        <div class="card">
+          <div class="rotulo">Sem valor de compra</div>
+          <div class="valor" id="docSemCusto">–</div>
+          <div class="card-obs" id="docSemCustoObs">—</div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">
+          <span>O que entra no arquivo</span>
+          <span class="selo-estado" id="docSelo">todas as peças</span>
+        </div>
+        <div style="padding:18px">
+          <div class="bx-filtros" style="padding:0;border:none">
+            <div class="bx-filtro">
+              <span class="bx-filtro-rot">Peças</span>
+              <div class="escolha" id="docEscopo">
+                <div class="opcao sel" data-e="todas">Todas</div>
+                <div class="opcao" data-e="estoque">Só com estoque</div>
+              </div>
+            </div>
+            <div class="bx-filtro" style="flex:1;min-width:230px">
+              <span class="bx-filtro-rot">Categoria</span>
+              <select id="docCategoria"><option value="">Todas as categorias</option></select>
+            </div>
+          </div>
+
+          <div class="doc-colunas">
+            <span>Código</span><span>EAN</span><span>Nome</span><span>Categoria</span>
+            <span>Valor de compra</span><span>Quantidade</span><span>Total em custo</span>
+            <span>Aplicações</span>
+          </div>
+          <p class="pc-nota">
+            Preço de venda fica de fora de propósito: este documento é de estoque, e
+            uma lista que mistura o que a peça custou com o que ela é vendida acaba na
+            mão de quem não devia ver uma das duas colunas.
+          </p>
+
+          <div class="rolagem-x doc-amostra">
+            <table>
+              <thead><tr><th>Código</th><th>Nome</th><th>Compra</th><th>Qtd.</th><th>Aplicações</th></tr></thead>
+              <tbody id="tbodyDoc"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="linha-acoes" style="padding:0 18px 18px;margin-top:0">
+          <button class="btn btn-laranja" id="btnDocXlsx">Baixar planilha (.xlsx)</button>
+          <button class="btn btn-borda" id="btnDocCsv">Baixar CSV</button>
+          <span class="doc-feito" id="docFeito" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MOVIMENTOS ===== -->
+    <section class="tela" id="tela-movimentos">
+      <h2 class="titulo">Movimentos</h2>
+      <p class="sub">Tudo que entrou e saiu do estoque, do mais recente para o mais antigo.</p>
+      <div class="painel">
+        <div class="painel-cab"><span>Histórico</span><span id="movContador"></span></div>
+        <div class="rolagem-x"><table>
+          <thead><tr><th>Quando</th><th>Peça</th><th>Código</th><th>Movimento</th><th>Saldo</th><th>Tipo</th><th>Valor</th><th>Motivo</th></tr></thead>
+          <tbody id="tbodyMovimentos"></tbody>
+        </table></div>
+        <div class="vazio" id="vazioMovimentos">Nenhum movimento registrado ainda.</div>
+      </div>
+    </section>
+
+    <!-- ===== COFRE ===== -->
+    <section class="tela" id="tela-cofre">
+      <div class="cofre-caixa" id="cofreBloqueado" style="display:none">
+        <div class="cofre-card">
+          <div class="cofre-faixa"></div>
+          <div class="cofre-corpo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <h3>Cofre bloqueado</h3>
+            <p>Digite a senha mestra para acessar suas senhas e chaves.</p>
+            <form onsubmit="return false">
+              <input type="password" id="senhaAcesso" placeholder="Senha mestra">
+              <button class="btn btn-laranja" id="btnAbrirCofre">Desbloquear</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="cofreAberto" style="display:none">
+        <h2 class="titulo">Senhas e chaves</h2>
+        <p class="sub">Suas chaves ficam criptografadas no banco. Use o olho para revelar.</p>
+        <div class="painel">
+          <div class="painel-cab">
+            <span id="contadorChaves">0 chaves guardadas</span>
+            <span style="display:flex;gap:8px">
+              <button class="btn btn-borda btn-p" id="btnTrocarSenha">Trocar senha</button>
+              <button class="btn btn-borda btn-p" id="btnBloquear">Bloquear</button>
+            </span>
+          </div>
+          <form class="form-inline" onsubmit="return false">
+            <input id="chaveNome" placeholder="Nome (ex.: turbocloud)">
+            <input id="chaveValor" class="mono" placeholder="Chave / senha / token">
+            <button class="btn btn-laranja" id="btnAddChave">Adicionar</button>
+          </form>
+          <div id="listaChaves"></div>
+          <div class="vazio" id="vazioChaves" style="display:none">Nenhuma chave guardada ainda.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AJUSTES ===== -->
+    <!-- ===== CHECKLIST: recontagem e organização ===== -->
+    <section class="tela" id="tela-checklist">
+      <h2 class="titulo">Checklist do estoque</h2>
+      <p class="sub">
+        Bipe a peça que está na sua mão. A tela mostra o que o sistema sabe dela —
+        foto, quanto deveria ter, quanto vendeu e por quanto foi comprada — para
+        você conferir com a prateleira e corrigir na hora.
+      </p>
+
+      <div class="chk-progresso">
+        <div class="chk-barra"><div class="chk-barra-cheia" id="chkBarra"></div></div>
+        <div class="chk-numeros">
+          <b id="chkRevisadas">0</b> de <b id="chkTotal">0</b> peças conferidas
+          · <span id="chkPendentes">0</span> esperando
+          · <b id="chkHoje">0</b> hoje
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">Bipe a peça</div>
+        <div style="padding:18px">
+          <input id="chkInput" class="chk-campo mono"
+                 placeholder="bipe ou digite o código e aperte Enter" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- cartão da peça bipada -->
+      <div id="chkCartao"></div>
+
+      <!-- as duas metades do trabalho, lado a lado: o que falta e o que já foi -->
+      <div class="duas-colunas" style="margin-top:13px">
+        <div class="painel">
+          <div class="painel-cab">
+            Esperando conferência
+            <span class="sync-selo" id="chkSeloPend">0</span>
+          </div>
+          <div class="chk-fila" id="chkFila"></div>
+        </div>
+
+        <div class="painel">
+          <div class="painel-cab">
+            Já checklistadas
+            <span class="sync-selo feito" id="chkSeloFeitas">0</span>
+          </div>
+          <div class="chk-busca">
+            <input id="chkBuscaFeitas" class="mono"
+                   placeholder="procurar entre as conferidas…" autocomplete="off">
+          </div>
+          <div class="chk-fila" id="chkFeitas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== peças a completar: com EAN ===== -->
+    <section class="tela" id="tela-completar-ean">
+      <h2 class="titulo">Peças com código EAN, faltando nome ou preço</h2>
+      <p class="sub">
+        O código de barras foi lido e é um EAN válido. Falta dizer o que é a peça
+        e quanto custa — a categoria o app sugere sozinho enquanto você escreve o nome.
+      </p>
+      <div class="painel">
+        <div class="painel-cab">Faltando preencher <span class="sync-selo" id="seloEan">0</span></div>
+        <div class="completar-lista" id="listaEan"></div>
+      </div>
+    </section>
+
+    <!-- ===== peças a completar: sem EAN ===== -->
+    <section class="tela" id="tela-completar-sem">
+      <h2 class="titulo">Peças sem EAN, faltando nome ou preço</h2>
+      <p class="sub">
+        O código lido não é um EAN — é código de fábrica ou de distribuidora
+        (<span class="mono">68205766AA</span>, <span class="mono">93206675</span>).
+        Se você souber o EAN da peça, preencha também: aí ela passa a ser
+        encontrada pelos dois caminhos.
+      </p>
+      <div class="painel">
+        <div class="painel-cab">Faltando preencher <span class="sync-selo" id="seloSem">0</span></div>
+        <div class="completar-lista" id="listaSem"></div>
+      </div>
+    </section>
+
+    <section class="tela" id="tela-ajustes">
+      <h2 class="titulo">Ajustes e manutenção</h2>
+      <p class="sub">Preferências do app e ferramentas para cuidar dos dados.</p>
+
+      <div class="painel">
+        <div class="painel-cab">Preferências</div>
+        <div style="padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="campo">
+            <label>Avisar quando restar até</label>
+            <input type="number" min="0" id="cfgMinimo" class="mono">
+          </div>
+          <div class="campo">
+            <label>Som ao bipar</label>
+            <select id="cfgSom">
+              <option value="1">Ligado</option>
+              <option value="0">Desligado</option>
+            </select>
+          </div>
+        </div>
+        <div style="padding:0 18px 18px"><button class="btn btn-laranja" id="btnSalvarCfg">Salvar preferências</button></div>
+      </div>
+
+      <!-- ===== preços e taxas: a conta que gera todo preço de venda ===== -->
+      <div class="painel">
+        <div class="painel-cab">Preços e taxas</div>
+        <div style="padding:18px">
+          <p class="sub" style="margin:0 0 16px">
+            Ninguém digita preço de venda: digita-se o valor de compra e os dois preços saem daqui.
+            A conta divide o custo pelo que sobra do preço depois da margem e das taxas, então a margem
+            pedida é a que fica no caixa.</p>
+
+          <div class="pc-titulo">Loja física</div>
+          <div class="pc-grade">
+            <div class="campo"><label>Margem que quero</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcMargem" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Imposto</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcImposto" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Custos fixos</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcFixos" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Frete embutido</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcFrete" class="mono"><span>%</span></div></div>
+          </div>
+
+          <div class="pc-titulo">Taxa de cada forma de pagamento</div>
+          <div class="pc-grade">
+            <div class="campo"><label>Pix</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcPix" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Débito</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcDebito" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Crédito à vista</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcCredito" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Crédito 12x</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcCredito12" class="mono"><span>%</span></div></div>
+          </div>
+          <div class="pc-grade">
+            <div class="campo"><label>Preço de tabela é o do</label>
+              <select id="pcForma">
+                <option value="pix">Pix</option>
+                <option value="debito">Débito</option>
+                <option value="credito_vista">Crédito à vista</option>
+                <option value="credito_12x">Crédito 12x</option>
+              </select></div>
+            <div class="campo"><label>Arredondar para cima de</label>
+              <input type="number" min="0.01" step="0.01" id="pcArredonda" class="mono"
+                     title="O preço sobe até o próximo múltiplo disto. Arredondar para baixo comeria a margem."></div>
+          </div>
+
+          <div class="pc-titulo">Mercado Livre</div>
+          <p class="pc-nota">Lá não entra taxa de maquininha: o dinheiro cai no Mercado Pago. O que come a margem
+            é a comissão do plano mais a tarifa fixa por unidade, que é por peça e fica no cadastro dela.</p>
+          <div class="pc-grade">
+            <div class="campo"><label>Comissão Clássico</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcClassico" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Comissão Premium</label>
+              <div class="pc-pct"><input type="number" min="0" step="0.01" id="pcPremium" class="mono"><span>%</span></div></div>
+            <div class="campo"><label>Plano que uso</label>
+              <select id="pcPlano">
+                <option value="classico">Clássico</option>
+                <option value="premium">Premium</option>
+              </select></div>
+            <div class="campo"><label>Tarifa fixa só abaixo de</label>
+              <input type="number" min="0" step="0.01" id="pcLimite" class="mono"
+                     title="Acima deste preço o Mercado Livre não cobra tarifa fixa."></div>
+          </div>
+
+          <div class="pc-titulo">Testar antes de salvar</div>
+          <div class="pc-grade">
+            <div class="campo"><label>Se uma peça custar</label>
+              <input type="number" min="0" step="0.01" id="pcSimCusto" class="mono" value="100"></div>
+            <div class="campo"><label>Com tarifa fixa de</label>
+              <input type="number" min="0" step="0.01" id="pcSimTarifa" class="mono" value="6.25"
+                     placeholder="deixe vazio se não souber"></div>
+          </div>
+          <div id="pcSimSaida" class="pc-sim"></div>
+
+          <p class="pc-nota" id="pcResumo"></p>
+        </div>
+        <div style="padding:0 18px 18px">
+          <button class="btn btn-laranja" id="btnSalvarPrecos">Salvar e recalcular</button>
+        </div>
+      </div>
+
+      <!-- ===== sincronização com o site ===== -->
+      <div class="painel">
+        <div class="painel-cab">
+          Sincronização com o site
+          <span class="sync-selo" id="syncSelo">desligada</span>
+        </div>
+
+        <!-- quando está ligada: só o placar, nada pra configurar -->
+        <div id="syncLigado" style="padding:18px" hidden>
+          <div class="sync-placar">
+            <div><b id="syncFila">0</b><span>esperando pra subir</span></div>
+            <div><b id="syncPend">0</b><span>sem produto no site</span></div>
+            <div><b id="syncCatalogo">0</b><span>cadastros a enviar</span></div>
+            <div><b id="syncQuando">—</b><span>última sincronização</span></div>
+          </div>
+          <p class="sync-nota" id="syncErro" hidden></p>
+          <div class="linha-acoes" style="margin-top:16px">
+            <button class="btn btn-laranja" id="btnSyncAgora">Sincronizar agora</button>
+            <button class="btn btn-borda" id="btnSyncPend">Ver peças sem produto</button>
+            <button class="btn btn-borda" id="btnSyncDesligar">Desligar</button>
+          </div>
+        </div>
+
+        <!-- quando está desligada: os dois campos, uma vez só -->
+        <div id="syncDesligado" style="padding:18px">
+          <p style="color:var(--fg-fraco);font-size:13px;line-height:1.7;margin-bottom:16px">
+            Ligando isto, tudo que você bipar sobe para o site sozinho, e as vendas
+            feitas no site descem para cá. Peça que o site ainda não tem fica numa
+            lista de espera — <b style="color:var(--fg)">nada entra na loja sem você cadastrar</b>.
+          </p>
+          <p style="color:var(--fg-fraco);font-size:13px;line-height:1.7;margin-bottom:16px">
+            É também por aqui que os <b style="color:var(--fg)">seus computadores conversam entre si</b>:
+            a peça cadastrada no notebook aparece no PC do escritório com nome, categoria,
+            valor de compra, preços e foto. Peça apagada não some das outras máquinas, de propósito.
+          </p>
+          <div style="display:grid;gap:14px">
+            <div class="campo">
+              <label>Endereço da sincronização</label>
+              <input type="text" id="syncUrl" class="mono" placeholder="https://....supabase.co/functions/v1/estoque-sync">
+            </div>
+            <div class="campo">
+              <label>Chave de acesso</label>
+              <input type="password" id="syncToken" class="mono" placeholder="cole a chave aqui">
+            </div>
+          </div>
+          <div class="linha-acoes" style="margin-top:16px">
+            <button class="btn btn-laranja" id="btnSyncLigar">Ligar sincronização</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== atualização do aplicativo ===== -->
+      <div class="painel">
+        <div class="painel-cab">
+          Versão do aplicativo
+          <span class="sync-selo" id="verSelo">—</span>
+        </div>
+        <div style="padding:18px">
+          <div class="ver-linha">
+            <div>
+              <div class="ver-atual">Esta máquina tem a versão <b id="verAtual">—</b></div>
+              <div class="ver-msg" id="verMsg">Conferindo…</div>
+            </div>
+            <div class="linha-acoes" style="margin:0">
+              <button class="btn btn-borda" id="btnVerConferir">Conferir agora</button>
+              <button class="btn btn-laranja" id="btnVerAtualizar" hidden>ATUALIZAR</button>
+            </div>
+          </div>
+          <div class="ver-notas" id="verNotas" hidden></div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">Dados</div>
+        <div style="padding:18px">
+          <p style="color:var(--fg-fraco);font-size:13px;margin-bottom:14px">
+            O banco fica em <span class="mono" id="cfgCaminho" style="color:var(--fg)"></span>
+          </p>
+          <div class="linha-acoes" style="margin-top:0">
+            <button class="btn btn-borda" id="btnExportar">Exportar CSV</button>
+            <button class="btn btn-borda" id="btnBackup">Fazer backup</button>
+            <button class="btn btn-ok" id="btnConsolidar">Consolidar duplicados</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel-cab">Como o bipador funciona</div>
+        <div style="padding:18px;color:var(--fg-fraco);font-size:13px;line-height:1.7">
+          <p>O leitor é capturado <b style="color:var(--fg)">em qualquer tela do app</b>, mesmo com o cursor fora do campo de digitação.</p>
+          <p style="margin-top:8px">Na aba <b style="color:var(--fg)">Cadastrar peças</b>, cada leitura entra na lista (repetindo o código, soma a quantidade).</p>
+          <p style="margin-top:8px">Em <b style="color:var(--fg)">qualquer outra tela</b>, aparece o popup consultor com nome, quantidade, preço e categoria da peça — com botões para dar baixa ou entrada na hora.</p>
+          <p style="margin-top:8px">Atalhos no popup: <span class="chip">Esc</span> fecha · <span class="chip">−</span> dá baixa de 1 · <span class="chip">+</span> dá entrada de 1</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+<!-- ===== aviso de versão nova, ao abrir o app =====
+     Aparece sozinho quando existe versão publicada mais nova que esta. É a
+     única coisa que interrompe a tela na abertura, e por isso mostra logo o
+     que mudou: ninguém clica em ATUALIZAR sem saber o que vem junto. -->
+<div class="overlay" id="overlayVersao">
+  <div class="modal ver-modal">
+    <div class="ver-modal-faixa"></div>
+    <div class="ver-modal-corpo">
+      <span class="ver-modal-eyebrow">Atualização disponível</span>
+      <h3>Versão <span id="verModalNum">—</span></h3>
+      <p class="ver-modal-sub">
+        Esta máquina está na <b id="verModalAtual">—</b>.
+      </p>
+
+      <div class="ver-modal-notas" id="verModalNotas"></div>
+
+      <div class="ver-modal-acoes">
+        <button class="btn btn-laranja" id="btnVerModalAtualizar">ATUALIZAR AGORA</button>
+        <button class="btn btn-borda" data-fechar="overlayVersao">Agora não</button>
+      </div>
+      <p class="ver-modal-rodape" id="verModalRodape">
+        O aplicativo baixa, fecha e abre sozinho — uns 20 segundos.
+        Seu estoque, suas senhas e seus backups não são tocados.
+      </p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===== POPUP CONSULTOR (bipador) ===== -->
+<div class="overlay" id="overlayConsulta">
+  <div class="consultor" id="consultorCaixa"></div>
+</div>
+
+<!-- ===== registrar de qual lote a peça veio ===== -->
+<div class="overlay" id="overlayCompra">
+  <div class="modal" style="width:min(520px,94vw)">
+    <h3>De onde veio esta peça</h3>
+    <p style="color:var(--fg-fraco);margin-bottom:16px" id="compraTitulo"></p>
+    <div style="display:grid;gap:13px">
+      <div class="campo">
+        <label>Lote / nota fiscal</label>
+        <input id="compraLote" list="compraLotes" placeholder="ex.: NF 12345">
+        <datalist id="compraLotes"></datalist>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+        <div class="campo">
+          <label>Fornecedor</label>
+          <input id="compraFornecedor" placeholder="ex.: Wega">
+        </div>
+        <div class="campo">
+          <label>Data da compra</label>
+          <input id="compraData" type="date">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+        <div class="campo">
+          <label>Quantidade comprada</label>
+          <input id="compraQtd" type="number" min="1" value="1">
+        </div>
+        <div class="campo">
+          <label>Preço pago por unidade <span style="font-weight:400;color:var(--fg-tenue)">(vira o custo; venda = +30%)</span></label>
+          <input id="compraPreco" type="number" step="0.01" min="0" placeholder="0,00">
+        </div>
+      </div>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja" id="btnCompraSalvar">Salvar</button>
+      <button class="btn btn-borda" data-fechar="overlayCompra">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== peças que o site ainda não tem ===== -->
+<div class="overlay" id="overlayPend">
+  <div class="modal" style="width:min(620px,94vw)">
+    <h3>Peças sem produto no site</h3>
+    <p style="color:var(--fg-fraco);margin-bottom:16px">
+      Você bipou estes códigos, mas eles não existem na loja — então o estoque
+      deles ficou parado aqui. Para venderem online, precisam ser cadastrados no
+      site com nome, foto e preço.
+    </p>
+    <div id="pendLista" class="pend-lista"></div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja"  id="btnPendConferir">Conferir com o site</button>
+      <button class="btn btn-borda" id="btnPendCopiar">Copiar lista</button>
+      <button class="btn btn-borda" data-fechar="overlayPend">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== modal de deploy ===== -->
+<div class="overlay" id="overlayDeploy">
+  <div class="modal" style="width:min(480px,94vw)">
+    <h3>Deploy — salvar cadastro</h3>
+    <p style="color:var(--fg-fraco);margin-bottom:16px" id="deployResumo"></p>
+    <div class="escolha">
+      <div class="opcao sel" id="opNova">Criar categoria</div>
+      <div class="opcao" id="opExistente">Usar existente</div>
+    </div>
+    <div class="campo" id="deployNovaWrap">
+      <label>Salvar como</label>
+      <input id="deployNome" placeholder="Ex.: velas de ignição">
+    </div>
+    <div class="campo" id="deployExistenteWrap" style="display:none">
+      <label>Categoria</label>
+      <select id="deploySelect"></select>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja" id="btnConfirmarDeploy">Deploy</button>
+      <button class="btn btn-borda" data-fechar="overlayDeploy">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== modal de itens da categoria ===== -->
+<div class="overlay" id="overlayCategoria">
+  <div class="modal">
+    <h3 id="catTitulo"></h3>
+    <div class="painel">
+      <div class="rolagem-x"><table>
+        <thead><tr><th>#</th><th>Código</th><th>Nome</th><th>Preço</th><th>Qtd.</th><th></th></tr></thead>
+        <tbody id="tbodyCatItens"></tbody>
+      </table></div>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-borda" data-fechar="overlayCategoria">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== modal de edição de item ===== -->
+<div class="overlay" id="overlayItem">
+  <div class="modal" style="width:min(480px,94vw)">
+    <h3>Editar peça</h3>
+    <p class="mono" id="itemCodigo" style="color:var(--laranja);margin-bottom:16px"></p>
+    <div style="display:grid;gap:13px">
+      <div class="campo"><label>Nome</label><input id="itemNome" placeholder="Nome da peça"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="campo"><label>Valor de compra</label><input type="number" min="0" step="0.01" id="itemCusto" class="mono"></div>
+        <div class="campo"><label>Preço na loja</label><input id="itemVenda" class="mono" readonly tabindex="-1"
+             title="Calculado a partir do valor de compra, da margem e da taxa da maquininha" style="opacity:.75;cursor:default"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="campo"><label>Tarifa fixa do anúncio</label><input type="number" min="0" step="0.01" id="itemTarifa" class="mono"
+             placeholder="ver no simulador" title="Tarifa fixa por unidade que o Mercado Livre cobra nesta peça. Sai do simulador do anúncio."></div>
+        <div class="campo"><label>Preço no Mercado Livre</label><input id="itemVendaMl" class="mono" readonly tabindex="-1"
+             title="Calculado com a comissão do plano mais a tarifa fixa" style="opacity:.75;cursor:default"></div>
+      </div>
+      <p id="itemPrecoNota" style="display:none;margin:-4px 0 0;font-size:12.5px;color:var(--fg-tenue)"></p>
+      <!-- Em que carros serve. Fica atras de um botao porque a lista cresce
+           (uma peca serve em dez carros) e nao cabe junto com o resto. -->
+      <div class="campo">
+        <label>Aplicações</label>
+        <button class="btn btn-borda" id="btnAplicacoes" style="justify-content:space-between">
+          <span id="itemAplicacoesTxt">Em que carros serve</span>
+          <span style="color:var(--fg-tenue);font-weight:400;text-transform:none">abrir</span>
+        </button>
+      </div>
+      <p id="itemCustoAviso" style="display:none;margin:-4px 0 0;font-size:12.5px;color:var(--fg-tenue)">
+        Valor de compra <b>estimado</b> a partir do preço de venda antigo. O preço continua o mesmo
+        até você digitar aqui o valor real, quando recomprar a peça.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="campo"><label>Quantidade</label><input type="number" min="0" id="itemQtd" class="mono"></div>
+        <div class="campo"><label>Avisar em</label><input type="number" min="0" id="itemMinimo" class="mono"></div>
+      </div>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja" id="btnSalvarItem">Salvar</button>
+      <button class="btn btn-borda" data-fechar="overlayItem">Cancelar</button>
+      <button class="btn btn-perigo" id="btnExcluirItem" style="margin-left:auto">Excluir peça</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== modal trocar senha do cofre ===== -->
+<div class="overlay" id="overlaySenha">
+  <div class="modal" style="width:min(430px,94vw)">
+    <h3>Trocar senha mestra</h3>
+    <p style="color:var(--fg-fraco);margin-bottom:16px">Todas as chaves guardadas são recriptografadas com a senha nova.</p>
+    <div style="display:grid;gap:13px">
+      <div class="campo"><label>Senha atual</label><input type="password" id="senhaAtual"></div>
+      <div class="campo"><label>Senha nova</label><input type="password" id="senhaNova" placeholder="Mínimo 6 caracteres"></div>
+      <div class="campo"><label>Repita a senha nova</label><input type="password" id="senhaNova2"></div>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja" id="btnConfirmarSenha">Trocar senha</button>
+      <button class="btn btn-borda" data-fechar="overlaySenha">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== modal de confirmação ===== -->
+<!-- ===== lançar um custo ===== -->
+<div class="overlay" id="overlayDespesa">
+  <div class="modal" style="width:min(560px,94vw)">
+    <h3 id="dsTitulo">Lançar custo</h3>
+    <div style="display:grid;gap:13px;margin-top:14px">
+      <div class="campo">
+        <label>O que é</label>
+        <input id="dsDescricao" placeholder="ex.: boleto Wega 4471, aluguel de outubro">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="campo">
+          <label>Categoria</label>
+          <select id="dsCategoria"></select>
+        </div>
+        <div class="campo">
+          <label>Valor</label>
+          <input type="number" min="0" step="0.01" id="dsValor" class="mono" placeholder="0,00">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="campo">
+          <label>Vencimento</label>
+          <input type="date" id="dsVencimento" class="mono">
+        </div>
+        <div class="campo">
+          <label>Situação</label>
+          <select id="dsPagoSel">
+            <option value="0">A pagar</option>
+            <option value="1">Já paguei</option>
+          </select>
+        </div>
+      </div>
+      <div class="campo">
+        <label>Observação (opcional)</label>
+        <input id="dsObservacao" placeholder="nota fiscal, parcela, quem recebeu…">
+      </div>
+    </div>
+    <div class="linha-acoes">
+      <button class="btn btn-laranja" id="btnSalvarDespesa">Salvar</button>
+      <button class="btn btn-borda" data-fechar="overlayDespesa">Cancelar</button>
+      <button class="btn btn-perigo" id="btnExcluirDespesa" style="margin-left:auto" hidden>Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== em que carros a peca serve =====
+     Isto so existe com a peca na mao: a caixa, o catalogo do fabricante, o
+     cliente que acabou de perguntar. E no balcao que a resposta aparece, e
+     era no site que ela tinha que ser digitada. -->
+<div class="overlay" id="overlayAplicacoes">
+  <div class="modal" style="width:min(900px,96vw)">
+    <h3>Aplicações</h3>
+    <p class="mono" id="apPeca" style="color:var(--laranja);margin-bottom:6px"></p>
+    <p style="color:var(--fg-tenue);font-size:12.5px;margin-bottom:16px">
+      Em que carros esta peça serve. Isso é o que faz ela aparecer quando o cliente
+      procura pelo carro dele no site. Marca e modelo bastam; o resto ajuda.</p>
+
+    <div class="ap-cab">
+      <span>Marca</span><span>Modelo</span><span>Versão / motor</span>
+      <span>De</span><span>Até</span><span>Litros</span><span>Observação</span><span></span>
+    </div>
+    <div id="apLista"></div>
+    <div class="vazio" id="apVazio">Nenhuma aplicação ainda. Comece pela primeira.</div>
+
+    <div class="linha-acoes">
+      <button class="btn btn-borda" id="btnApAdicionar">+ Adicionar carro</button>
+      <button class="btn btn-laranja" id="btnApSalvar" style="margin-left:auto">Salvar</button>
+      <button class="btn btn-borda" data-fechar="overlayAplicacoes">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== venda ou ajuste: a pergunta de toda saida de estoque =====
+     Tirar peca vendida e tirar peca quebrada mexem no estoque igual e no
+     caixa nao. Quem esta tirando e o unico que sabe qual das duas e. -->
+<div class="overlay" id="overlaySaida">
+  <div class="modal" style="width:min(520px,94vw)">
+    <h3>Tirar do estoque</h3>
+    <p id="saidaTexto" style="margin-bottom:16px"></p>
+    <div class="saida-opcoes">
+      <button class="saida-op saida-venda" id="saidaVenda">
+        <b>Tirar como venda</b>
+        <small id="saidaVendaObs">Entra no faturamento pelo preço da peça.</small>
+      </button>
+      <button class="saida-op saida-ajuste" id="saidaAjuste">
+        <b>Tirar como ajuste de estoque</b>
+        <small>Perda, quebra, garantia, uso interno ou contagem errada. Não encosta no dinheiro.</small>
+      </button>
+    </div>
+    <div class="linha-acoes" style="justify-content:center">
+      <button class="btn btn-borda" data-fechar="overlaySaida">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlayConfirma">
+  <div class="modal pequeno">
+    <h3 id="confTitulo">Confirmar</h3>
+    <p id="confTexto"></p>
+    <div class="linha-acoes" style="justify-content:center;margin-top:0">
+      <button class="btn btn-perigo" id="confSim">Excluir</button>
+      <button class="btn btn-borda" data-fechar="overlayConfirma">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

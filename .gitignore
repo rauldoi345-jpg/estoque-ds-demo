@@ -1,0 +1,15 @@
+# dados e segredos
+*.db
+*.db-journal
+backups/
+sync.json
+.env
+*.key
+github-token.txt
+
+# build
+__pycache__/
+build/
+dist/
+*.exe
+*.spec
